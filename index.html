@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHASQUI: El Mensajero de los Andes</title>
+<style>
+  :root{
+    --tierra:#2a1710; --tierra2:#3b2116; --rojo:#b8241a; --oro:#ffc733; --crema:#fff3dc;
+    --azul:#1e5bbf; --cielo:#7fb3f0; --verde:#2f9e48;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--tierra);color:var(--crema);line-height:1.6}
+  a{color:inherit}
+  /* franja tocapu (patrón andino) */
+  .tocapu{height:18px;background:
+    repeating-linear-gradient(90deg,var(--rojo) 0 18px,var(--oro) 18px 36px,var(--verde) 36px 54px,var(--azul) 54px 72px,#7a2e8f 72px 90px,var(--crema) 90px 108px,#e46b12 108px 126px)}
+  .tocapu.delgada{height:8px}
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(26,13,8,.92);backdrop-filter:blur(6px);border-bottom:2px solid var(--oro)}
+  header.nav .in{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+  .logo{font-weight:900;letter-spacing:.12em;color:var(--oro);font-size:1.3rem;text-decoration:none}
+  nav a{margin-left:22px;text-decoration:none;font-weight:600;opacity:.9}
+  nav a:hover{color:var(--oro)}
+  .hero{position:relative;overflow:hidden;text-align:center;padding:90px 20px 70px;
+    background:linear-gradient(180deg,#5d8fd6 0%,#9cc3f2 38%,#e6b46b 70%,#8a5a34 100%)}
+  .hero::before{content:"";position:absolute;inset:auto 0 0 0;height:55%;
+    background:
+      linear-gradient(160deg,transparent 48%,#6b4a5c 48.2%) left bottom/40% 100% no-repeat,
+      linear-gradient(200deg,transparent 48%,#5a3f52 48.2%) right bottom/45% 100% no-repeat,
+      linear-gradient(170deg,transparent 40%,#fff 40.5%,#fff 46%,#7a5866 46.5%) 30% bottom/50% 120% no-repeat;opacity:.55}
+  .hero>*{position:relative}
+  .hero h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:900;letter-spacing:.08em;color:var(--oro);
+    text-shadow:0 4px 0 var(--rojo),0 10px 30px rgba(0,0,0,.45)}
+  .hero h2{font-size:clamp(1.2rem,3vw,2rem);font-weight:600;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);margin-top:4px}
+  .hero p{max-width:720px;margin:22px auto 0;font-size:1.1rem;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  .botones{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 28px;border-radius:6px;font-weight:800;text-decoration:none;border:none;cursor:pointer;font-size:1rem;
+    background:var(--rojo);color:var(--crema);border-bottom:5px solid var(--oro);transition:transform .1s,background .2s}
+  .btn:hover{background:#d8361e;transform:translateY(-2px)}
+  .btn.sec{background:rgba(20,10,6,.75)}
+  section{max-width:1180px;margin:auto;padding:70px 20px}
+  section h3{font-size:2rem;color:var(--oro);margin-bottom:6px}
+  section .sub{opacity:.8;margin-bottom:26px}
+  .juego-marco{background:#000;border:4px solid var(--oro);border-radius:8px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .juego-marco iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#111}
+  .juego-barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px}
+  .tecla{background:var(--tierra2);border-left:5px solid var(--rojo);padding:12px 16px;border-radius:4px}
+  kbd{display:inline-block;background:var(--crema);color:var(--tierra);border-radius:4px;padding:1px 8px;font-weight:800;font-family:inherit;box-shadow:0 3px 0 #b9a27c;margin-right:4px}
+  .video{border:4px solid var(--oro);border-radius:8px;overflow:hidden;background:#000}
+  .video video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+  .tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .tarjeta{background:var(--tierra2);border-radius:8px;padding:22px;border-top:6px solid var(--oro)}
+  .tarjeta:nth-child(2){border-top-color:var(--rojo)}
+  .tarjeta:nth-child(3){border-top-color:var(--azul)}
+  .tarjeta:nth-child(4){border-top-color:var(--verde)}
+  .tarjeta h4{color:var(--oro);font-size:1.2rem;margin-bottom:6px}
+  .gdd{display:flex;gap:30px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,var(--tierra2),#4a2817);border-radius:10px;padding:34px}
+  .gdd .doc{width:140px;height:180px;background:var(--crema);color:var(--tierra);border-radius:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:900;box-shadow:8px 8px 0 var(--rojo)}
+  .gdd .doc span{font-size:2.4rem;color:var(--rojo)}
+  .gdd .txt{flex:1;min-width:260px}
+  .equipo{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+  .equipo div{background:var(--tierra2);padding:10px 16px;border-radius:30px;border:1px solid rgba(255,199,51,.4)}
+  footer{text-align:center;padding:30px 20px;opacity:.75;font-size:.95rem}
+  @media(max-width:700px){nav a{margin-left:12px;font-size:.9rem}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" href="#inicio">CHASQUI</a>
+  <nav><a href="#jugar">Jugar</a><a href="#trailer">Tráiler</a><a href="#gdd">GDD</a><a href="#equipo">Equipo</a></nav>
+</div></header>
+<div class="tocapu delgada"></div>
+
+<div class="hero" id="inicio">
+  <h1>CHASQUI</h1>
+  <h2>El Mensajero de los Andes</h2>
+  <p>Eres Wayra, el chasqui más joven del Tawantinsuyu. Tatala Rayo, espíritu de la tormenta, dispersó los quipus sagrados por el Qhapaq Ñan. Corre por el Altiplano, el Salar y el Illimani y entrégalos antes de que se apague tu antorcha.</p>
+  <div class="botones">
+    <a class="btn" href="#jugar">▶ Jugar ahora</a>
+    <a class="btn sec" href="#trailer">Ver tráiler</a>
+    <a class="btn sec" href="GDD_Chasqui.pdf" download>Descargar GDD (PDF)</a>
+  </div>
+</div>
+<div class="tocapu"></div>
+
+<section id="jugar">
+  <h3>Jugar en el navegador</h3>
+  <p class="sub">Versión WebGL. Funciona en un navegador de escritorio (Chrome, Edge o Firefox) sin instalar nada. Haz clic dentro del juego para darle el foco del teclado.</p>
+  <div class="juego-marco"><iframe id="juego" src="juego.html" title="CHASQUI - juego WebGL" allow="fullscreen; autoplay" allowfullscreen></iframe></div>
+  <div class="juego-barra">
+    <span>La primera carga puede tardar unos segundos.</span>
+    <button class="btn" onclick="pantallaCompleta()">⛶ Pantalla completa</button>
+  </div>
+  <div class="controles">
+    <div class="tecla"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Correr</div>
+    <div class="tecla"><kbd>Espacio</kbd> Saltar · 2 veces = doble salto (pututu)</div>
+    <div class="tecla"><kbd>Shift</kbd> Dash de viento (enfriamiento 0,8 s)</div>
+    <div class="tecla"><kbd>Q</kbd><kbd>E</kbd> / clic derecho: girar la cámara</div>
+    <div class="tecla"><kbd>Esc</kbd><kbd>P</kbd> Pausa · <kbd>R</kbd> Reiniciar</div>
+  </div>
+</section>
+
+<section id="como">
+  <h3>Cómo se juega</h3>
+  <p class="sub">Objetivo: recuperar todos los quipus de cada zona y entregarlos en el tambo antes de que la antorcha llegue a 0.</p>
+  <div class="tarjetas">
+    <div class="tarjeta"><h4>1 · Altiplano</h4>Tutorial: pampas, una quebrada con piedras de paso y las primeras Sombras de la Tormenta, que patrullan y te persiguen si te ven.</div>
+    <div class="tarjeta"><h4>2 · Salar de Uyuni</h4>El suelo de sal resbala, los bloques sobre el agua se hunden al pisarlos y los cóndores oscuros bajan en picada: mira su sombra.</div>
+    <div class="tarjeta"><h4>3 · Nevado Illimani</h4>Ráfagas de viento en las crestas y el jefe final Tatala Rayo. Sopla el pututu en las 3 wankas sagradas para vencerlo.</div>
+    <div class="tarjeta"><h4>Reglas</h4>Hojas de coca: +15 s. Golpe de un enemigo: −10 s. Las apachetas guardan tu avance. Si caes 3 veces al abismo, pierdes.</div>
+  </div>
+</section>
+
+<section id="trailer">
+  <h3>Tráiler</h3>
+  <p class="sub">Imágenes reales del juego funcionando.</p>
+  <div class="video"><video controls preload="metadata" poster="poster.jpg"><source src="trailer.mp4" type="video/mp4">Tu navegador no puede reproducir el video.</video></div>
+</section>
+
+<section id="gdd">
+  <div class="gdd">
+    <div class="doc"><span>GDD</span>PDF</div>
+    <div class="txt">
+      <h3>Game Design Document</h3>
+      <p>Documento de diseño final: concepto, reglas, mecánicas, personajes, escenarios, interfaz, audio, inteligencia artificial, interacciones Trigger/Raycast, aportes del equipo y recursos utilizados.</p>
+      <div class="botones" style="justify-content:flex-start"><a class="btn" href="GDD_Chasqui.pdf" download>⬇ Descargar GDD</a><a class="btn sec" href="GDD_Chasqui.pdf" target="_blank">Ver en el navegador</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="equipo">
+  <h3>Equipo</h3>
+  <p class="sub">Proyecto final de Game Development · Ingeniería de Sistemas Informáticos · Universidad Privada del Valle, La Paz.</p>
+  <div class="equipo"><div>Luis Jaime Villegas Valencia</div><div>Gabriel Enrique Flores Zanches</div><div>Kevin Walter Moreira</div></div>
+  <p style="margin-top:16px;opacity:.85">Docente: Grover Soria Garcia · Hecho con Unity 6 (URP).</p>
+</section>
+
+<div class="tocapu"></div>
+<footer>CHASQUI: El Mensajero de los Andes · 2026</footer>
+<script>
+function pantallaCompleta(){
+  var f=document.getElementById('juego');
+  (f.requestFullscreen||f.webkitRequestFullscreen||function(){}).call(f);
+}
+</script>
+</body>
+</html>

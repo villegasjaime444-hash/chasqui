@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHASQUI - Juego</title>
+<style>
+  html,body{margin:0;height:100%;background:#1a0d08;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;color:#fff3dc}
+  #unity-canvas{width:100%;height:100%;display:block;background:#1a0d08;outline:none}
+  #carga{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#1a0d08}
+  #carga h1{margin:0;font-size:clamp(32px,7vw,72px);letter-spacing:.08em;color:#ffc733;text-shadow:0 4px 0 #b8241a}
+  #barra{width:min(60%,420px);height:14px;background:#3b2116;border:2px solid #ffc733;border-radius:8px;overflow:hidden}
+  #relleno{height:100%;width:0;background:linear-gradient(90deg,#b8241a,#ffc733)}
+  #aviso{position:absolute;left:0;right:0;bottom:0;padding:10px;text-align:center;background:#b8241a;display:none}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="carga"><h1>CHASQUI</h1><div id="barra"><div id="relleno"></div></div><div id="pct">Cargando… 0%</div></div>
+<div id="aviso"></div>
+<script>
+  var canvas = document.getElementById("unity-canvas");
+  var config = {
+    dataUrl: "WebGL.data.unityweb",
+    frameworkUrl: "WebGL.framework.js.unityweb",
+    codeUrl: "WebGL.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Univalle - Equipo Chasqui",
+    productName: "Chasqui - El Mensajero de los Andes",
+    productVersion: "1.0",
+    showBanner: function (msg, type) {
+      if (type !== "error") return;
+      var a = document.getElementById("aviso"); a.textContent = msg; a.style.display = "block";
+    }
+  };
+  var s = document.createElement("script");
+  s.src = "WebGL.loader.js";
+  s.onload = function () {
+    createUnityInstance(canvas, config, function (p) {
+      document.getElementById("relleno").style.width = (100 * p) + "%";
+      document.getElementById("pct").textContent = "Cargando… " + Math.round(100 * p) + "%";
+    }).then(function (instancia) {
+      document.getElementById("carga").style.display = "none";
+      window.unityInstance = instancia;
+      canvas.focus();
+    }).catch(function (e) {
+      var a = document.getElementById("aviso"); a.textContent = "No se pudo cargar el juego: " + e; a.style.display = "block";
+    });
+  };
+  document.body.appendChild(s);
+  canvas.addEventListener("click", function () { canvas.focus(); });
+</script>
+</body>
+</html>
